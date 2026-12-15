@@ -1,3 +1,4 @@
+
 public class Utils {
 
     public static String printArray(int[] array) {
@@ -31,6 +32,7 @@ public class Utils {
         if (text == null || text.isEmpty()) {
             return false;
         }
+
         int start = 0;
         if (text.charAt(0) == '-') {
             if (text.length() == 1) {
@@ -67,6 +69,7 @@ public class Utils {
         if (text == null || text.isEmpty()) {
             return false;
         }
+
         int i = 0;
         if (text.charAt(0) == '-') {
             i++;
@@ -95,6 +98,7 @@ public class Utils {
         if (text == null || text.isEmpty()) {
             return false;
         }
+
         for (int i = 0; i < text.length(); i++) {
             char current = text.charAt(i);
             if (!Character.isLetterOrDigit(current)) {
@@ -155,14 +159,15 @@ public class Utils {
     }
 
     public static double average(int[] numbers, int start) {
-        if (numbers == null || numbers.length == 0) {
+        if (numbers == null || numbers.length == 0 || start < 0
+                || start >= numbers.length) {
             return 0.0;
         }
         int sum = 0;
         for (int i = start; i < numbers.length; i++) {
             sum += numbers[i];
         }
-        return (double) sum / numbers.length;
+        return (double) sum / (numbers.length - start);
     }
 
     public static boolean contains(int[] numbers, int target) {
@@ -257,10 +262,12 @@ public class Utils {
     }
 
     public static int[] mergeArrays(int[] arr1, int[] arr2) {
-        if (arr1 == null)
+        if (arr1 == null) {
             arr1 = new int[0];
-        if (arr2 == null)
+        }
+        if (arr2 == null) {
             arr2 = new int[0];
+        }
         int[] result = new int[arr1.length + arr2.length];
         for (int i = 0; i < arr1.length; i++) {
             result[i] = arr1[i];
@@ -298,7 +305,9 @@ public class Utils {
         int left = 0;
         int right = text.length() - 1;
         while (left < right) {
-            if (Character.toLowerCase(text.charAt(left)) != Character.toLowerCase(text.charAt(right))) {
+            char leftChar = Character.toLowerCase(text.charAt(left));
+            char rightChar = Character.toLowerCase(text.charAt(right));
+            if (leftChar != rightChar) {
                 return false;
             }
             left++;

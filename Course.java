@@ -82,4 +82,23 @@ public class Course {
         StudentRecord newStudent = new StudentRecord(name, scores);
         addStudent(newStudent);
     }
+
+    public boolean isRanked() {
+        for (int i = 0; i < enrolledStudents.length - 1; i++) {
+            if (enrolledStudents[i].compareTo(enrolledStudents[i + 1]) > 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public int rankOf(StudentRecord student) {
+        int rank = 1;
+        for (int i = 0; i < enrolledStudents.length; i++) {
+            if (enrolledStudents[i].compareTo(student) < 0) {
+                rank++;
+            }
+        }
+        return rank;
+    }
 }
